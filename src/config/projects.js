@@ -135,6 +135,6 @@ export const projects = [
       'Developed an interactive Power BI dashboard with KPI cards and slicers',
     ],
     tech: ['Python', 'Pandas', 'Jupyter Notebook', 'SciPy', 'Scikit-learn', 'SQLite', 'Power BI'],
-    links: { code: '', demo: '' },
+    links: { code: 'https://github.com/Onkar9823/Spotify-Music-Pattern-Analysis', demo: '' },
   },
 ];

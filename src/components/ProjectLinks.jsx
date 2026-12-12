@@ -8,42 +8,38 @@ export default function ProjectLinks({ links = {}, title }) {
   const hasDemo = isUrl(links.demo);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="flex flex-wrap items-center gap-3">
       {hasCode ? (
         <a
           href={links.code}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`View code for ${title} (opens in a new tab)`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+          aria-label={`GitHub repository for ${title} (opens in a new tab)`}
+          className="btn-primary !px-4 !py-2.5"
         >
           <Github size={16} aria-hidden="true" />
-          View Code
+          GitHub
         </a>
       ) : (
-        <span className="inline-flex items-center gap-2 text-sm text-muted">
+        <span className="btn-disabled !px-4 !py-2.5">
           <Github size={16} aria-hidden="true" />
-          Code: coming soon
+          Repository link coming soon
         </span>
       )}
 
+      {/* The live demo button only appears when a verified URL has been added in projects.js */}
       {hasDemo ? (
         <a
           href={links.demo}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Live demo of ${title} (opens in a new tab)`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+          className="btn-secondary !px-4 !py-2.5"
         >
           <ExternalLink size={16} aria-hidden="true" />
           Live Demo
         </a>
-      ) : (
-        <span className="inline-flex items-center gap-2 text-sm text-muted">
-          <ExternalLink size={16} aria-hidden="true" />
-          Live demo: coming soon
-        </span>
-      )}
+      ) : null}
     </div>
   );
 }

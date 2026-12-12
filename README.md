@@ -1,7 +1,7 @@
 # Onkar Wakchaure — Data Science & Analytics Portfolio
 
 A responsive single-page portfolio built with **React, Vite and Tailwind CSS**.
-It features my internship, skills and three projects (HR Analytics Dashboard, Customer Churn Prediction Model, Sales Performance Analysis Dashboard).
+It features my internship, skills and four projects (Customer Churn Prediction System, Jet Engine RUL Prediction, Smart Energy Consumption Forecasting, Spotify Music Pattern Analysis Dashboard).
 
 - No backend, no environment variables, no API keys, and no visitor data is collected.
 - Dark theme by default with a light/dark toggle.
@@ -62,7 +62,7 @@ npm run preview    # optional: preview the built site locally
     ├── index.css              # Theme colors + shared styles
     ├── config/
     │   ├── site.js            # Name, email, GitHub, LinkedIn, photo, resume path, nav
-    │   ├── projects.js        # The three projects (edit repo / demo URLs here)
+    │   ├── projects.js        # The four projects (edit repo / demo URLs here)
     │   ├── skills.js          # Skill groups
     │   └── experience.js      # Internship
     ├── context/ResumeDownloadContext.jsx  # Opens the ONE shared resume popup
@@ -150,7 +150,7 @@ No environment variables are needed. Every future `git push` to `main` redeploys
 | GitHub / LinkedIn URLs | `social` in `src/config/site.js` |
 | Resume file | Replace the PDF in `public/resume/` (or change `resume.path`) |
 | Profile photo | Replace `public/images/onkar-profile.jpg` |
-| Project text, status, tech tags | `src/config/projects.js` |
+| Project text, metrics, tech tags | `src/config/projects.js` |
 | **Project GitHub / live demo links** | `links.code` and `links.demo` for that project in `src/config/projects.js` |
 | Skills | `src/config/skills.js` |
 | Internship / new experience | `src/config/experience.js` |
@@ -165,15 +165,11 @@ git push
 
 ### Project links
 
-`links.code` and `links.demo` are empty on purpose. While empty, the site shows "coming soon". Paste a real URL (starting with `https://`) and the button appears automatically. Never paste a placeholder repository.
+`links.code` and `links.demo` are empty on purpose where no verified URL exists yet. While `links.code` is empty the card shows "Repository link coming soon"; while `links.demo` is empty no live demo button is shown. Paste a real URL (starting with `https://`) and the button appears automatically. Never paste a placeholder repository.
 
-### Updating the Churn Prediction project honestly
+### Project metrics
 
-The churn project is labeled **In Progress**. In `src/config/projects.js`:
-
-- When a stage is finished, change its `status` in `diagram.steps` (`'planned'` → `'progress'` → `'done'`) and move the matching item between the `sections`.
-- When the project is complete, set `status: null`.
-- Add accuracy, precision, recall, F1-score or ROC-AUC **only** after you have actually computed them. Remove the `note` line at that point.
+Each project has up to three `metrics` and a list of `highlights` and `features` in `src/config/projects.js`. Only add figures you have actually computed.
 
 ## 10. Troubleshooting
 

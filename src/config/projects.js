@@ -2,131 +2,139 @@
 // FEATURED PROJECTS — the one file to edit when a project changes.
 //
 // links.code / links.demo
-//   Leave as '' (empty) until you have a REAL URL. While empty, the site shows
-//   "coming soon" instead of a button. When you add a URL, the button appears.
-//   Example: code: 'https://github.com/Onkar9823/hr-analytics-dashboard'
+//   Leave as '' (empty) until you have a REAL URL. While links.code is empty the
+//   card shows a muted "Repository link coming soon" placeholder. links.demo is
+//   shown only when it holds a real, working URL (otherwise nothing is rendered).
+//   Example: code: 'https://github.com/Onkar9823/your-repo-name'
 //
-// status
-//   null          -> no badge
-//   'In Progress' -> shows an "In Progress" badge
+// metrics
+//   Up to three headline numbers per project. Every figure comes from the
+//   resume; do not add numbers you have not actually computed.
 //
-// sections[].tone  ->  'done' | 'progress' | 'planned' | 'neutral'
-//   Use these to keep finished work and planned work clearly separate.
-//
-// When a step is finished, change its `status` (pipeline) and move the item
-// between sections. Do not add accuracy / F1 / ROC-AUC numbers until you have
-// actually computed them.
+// highlights
+//   Short bullets shown on the card (keep to 4). `features` is the full list
+//   shown in the "View details" popup.
 // ---------------------------------------------------------------------------
 
 export const projects = [
   {
-    id: 'hr-analytics-dashboard',
-    title: 'HR Analytics Dashboard',
-    category: 'Business Intelligence',
-    status: null,
-    overview:
-      'An interactive HR dashboard that tracks employee headcount, attrition rate, department-wise workforce and job satisfaction to highlight workforce trends.',
-    objectives: [
-      'Track employee headcount and attrition rate',
-      'Break down the workforce by department',
-      'Analyze job satisfaction',
-      'Support HR decision-making with clear workforce trends',
-    ],
-    tech: ['Power BI', 'Excel', 'SQL','python'],
-    diagram: { type: 'dashboard', variant: 'hr' },
-    sections: [
-      {
-        title: 'What the dashboard includes',
-        tone: 'neutral',
-        items: [
-          'Data cleaning before analysis',
-          'KPI cards for headline workforce metrics',
-          'Slicers for interactive filtering',
-          'Visualizations that highlight workforce trends',
-        ],
-      },
-    ],
-    links: { code: '', demo: '' },
-  },
-  {
     id: 'customer-churn-prediction',
-    title: 'Customer Churn Prediction Model',
+    title: 'Customer Churn Prediction System',
     category: 'Machine Learning',
-    status: 'In Progress',
     overview:
-      'A machine learning workflow on the Telco Customer Churn dataset to analyze customer behavior and predict churn risk. Data cleaning and exploratory analysis are done; model evaluation and explainability are still planned.',
-    objectives: [
-      'Understand customer behavior through exploratory analysis',
-      'Predict customers at risk of churning',
-      'Account for class imbalance when evaluating the model',
-      'Explain which factors drive churn predictions',
+      'An end-to-end machine learning application that predicts customer churn and helps businesses identify customers likely to discontinue their services.',
+    metrics: [
+      { label: 'Accuracy', value: '80.55%' },
+      { label: 'ROC-AUC', value: '0.8419' },
+      { label: 'Records', value: '7,043' },
     ],
-    tech: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'SHAP'],
-    diagram: {
-      type: 'pipeline',
-      // status: 'done' | 'progress' | 'planned'
-      steps: [
-        { label: 'Telco Customer Churn dataset', status: 'done' },
-        { label: 'Data cleaning', status: 'done' },
-        { label: 'Exploratory analysis', status: 'done' },
-        { label: 'Churn prediction model', status: 'done' },
-        { label: 'Evaluation metrics', status: 'planned' },
-        { label: 'SHAP explainability', status: 'planned' },
-      ],
-    },
-    sections: [
-      {
-        title: 'Implemented',
-        tone: 'done',
-        items: [
-          'Worked with the Telco Customer Churn dataset',
-          'Data cleaning',
-          'Exploratory analysis of customer behavior',
-        ],
-      },
-      {
-        title: 'In progress',
-        tone: 'progress',
-        items: ['Machine learning workflow for churn risk prediction (Scikit-learn)'],
-      },
-      {
-        title: 'Planned',
-        tone: 'planned',
-        items: [
-          'Evaluation with precision, recall, F1-score and ROC-AUC, chosen to account for class imbalance',
-          'SHAP-based explainability to identify the key factors influencing churn predictions',
-        ],
-      },
+    highlights: [
+      'Compared Logistic Regression, Decision Tree and Random Forest',
+      'SHAP used to interpret the key churn drivers',
+      'Individual customer risk scoring',
+      'Bulk CSV predictions with downloadable results',
     ],
-    note: 'No model performance results are published for this project yet.',
-    links: { code: '', demo: '' },
+    features: [
+      'Analyzed the IBM Telco Customer Churn dataset with 7,043 records and 21 features',
+      'Compared Logistic Regression, Decision Tree and Random Forest algorithms',
+      'Selected Logistic Regression with 80.55% accuracy and 0.8419 ROC-AUC',
+      'Used SHAP to interpret the important churn drivers',
+      'Built an interactive Streamlit application',
+      'Individual customer risk scoring',
+      'Bulk CSV predictions with downloadable results',
+      'Interactive churn analytics dashboard',
+    ],
+    tech: ['Python', 'Pandas', 'Scikit-learn', 'SHAP', 'Streamlit', 'Plotly', 'Joblib'],
+    links: { code: 'https://github.com/Onkar9823/Customer-Churn-Prediciton', demo: '' },
   },
   {
-    id: 'sales-performance-dashboard',
-    title: 'Sales Performance Analysis Dashboard',
-    category: 'Business Intelligence',
-    status: null,
+    id: 'jet-engine-rul-prediction',
+    title: 'Jet Engine Remaining Useful Life (RUL) Prediction',
+    category: 'Predictive Maintenance',
     overview:
-      'An interactive dashboard to monitor sales, revenue, profit and product and region performance, with KPI summaries and drill-down visuals.',
-    objectives: [
-      'Monitor sales, revenue and profit',
-      'Compare product and region performance',
-      'Compare results across categories and time periods',
-      'Uncover trends with drill-down visuals',
+      "A predictive maintenance solution that estimates the remaining useful life of aircraft engines from sensor data in NASA's C-MAPSS FD001 dataset.",
+    metrics: [
+      { label: 'MAE', value: '10.83 cycles' },
+      { label: 'RMSE', value: '16.01 cycles' },
+      { label: 'R²', value: '0.853' },
     ],
-    tech: ['Power BI', 'Excel', 'SQL','python'],
-    diagram: { type: 'dashboard', variant: 'sales' },
-    sections: [
-      {
-        title: 'What the dashboard includes',
-        tone: 'neutral',
-        items: [
-          'KPI summaries for sales, revenue and profit',
-          'Drill-down visuals to explore trends',
-          'Interactive views to compare categories, products, regions and time periods',
-        ],
-      },
+    highlights: [
+      '16,561 training and 4,070 validation records, 21 sensor features',
+      '125-cycle piecewise RUL capping and median imputation',
+      'Random Forest Regressor',
+      'Engine and cycle selection with predicted-versus-actual diagnostics',
     ],
+    features: [
+      'Processed 16,561 training records and 4,070 validation records',
+      'Worked with 21 sensor features',
+      'Applied 125-cycle piecewise RUL capping and median imputation',
+      'Trained a Random Forest Regressor',
+      'Developed an interactive predictive maintenance dashboard',
+      'Engine and cycle selection',
+      'RUL predictions and predicted-versus-actual diagnostics',
+      'Sensor telemetry visualization',
+    ],
+    tech: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest', 'Streamlit', 'Plotly'],
+    links: { code: 'https://github.com/Onkar9823/Jet-Engine-RUL-Prediction', demo: '' },
+  },
+  {
+    id: 'smart-energy-forecasting',
+    title: 'Smart Energy Consumption Forecasting',
+    category: 'Time-Series Forecasting',
+    overview:
+      'A forecasting application that analyzes household electricity consumption and predicts future energy demand from historical power data.',
+    metrics: [
+      { label: 'MAE', value: '0.3321 kWh' },
+      { label: 'RMSE', value: '0.4833 kWh' },
+      { label: 'Hourly obs.', value: '34,168' },
+    ],
+    highlights: [
+      '2.07M minute-level records aggregated into hourly data',
+      'Calendar, lag and rolling-window feature engineering',
+      'Outperformed a persistence baseline',
+      'Recursive 6, 12 and 24-hour forecasts with peak-load identification',
+    ],
+    features: [
+      'Processed approximately 2.07 million minute-level records from the UCI household power consumption dataset',
+      'Aggregated the data into 34,168 hourly observations',
+      'Feature engineering with calendar, lag and rolling-window features',
+      'Trained a Random Forest Regressor',
+      'Outperformed a persistence baseline',
+      'Interactive Streamlit forecasting application',
+      'Recursive 6-hour, 12-hour and 24-hour predictions',
+      'Total demand KPIs and peak-load identification',
+    ],
+    tech: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest', 'Streamlit', 'Plotly'],
+    links: { code: 'https://github.com/Onkar9823/Smart-Energy-Consumption-Forecasting', demo: '' },
+  },
+  {
+    id: 'spotify-music-pattern-analysis',
+    title: 'Spotify Music Pattern Analysis Dashboard',
+    category: 'Data Analysis & BI',
+    overview:
+      'A music data analysis of Spotify tracks, popularity, audio features and genres, using machine learning to segment music into distinct profiles.',
+    metrics: [
+      { label: 'Unique tracks', value: '89,741' },
+      { label: 'Genres', value: '114' },
+      { label: 'Music profiles', value: '7' },
+    ],
+    highlights: [
+      '114,000 records cleaned and deduplicated into 89,741 unique tracks',
+      'EDA, correlation analysis and SciPy hypothesis testing',
+      'StandardScaler, PCA and K-Means clustering',
+      'SQLite metrics and an interactive Power BI dashboard',
+    ],
+    features: [
+      'Cleaned and deduplicated 114,000 Spotify records into 89,741 unique tracks',
+      'Analyzed 114 music genres',
+      'Performed exploratory data analysis and correlation analysis',
+      'Conducted hypothesis testing using SciPy',
+      'Applied StandardScaler and Principal Component Analysis (PCA)',
+      'Used K-Means clustering to identify 7 music profiles',
+      'Used SQLite to query analytical metrics',
+      'Developed an interactive Power BI dashboard with KPI cards and slicers',
+    ],
+    tech: ['Python', 'Pandas', 'Jupyter Notebook', 'SciPy', 'Scikit-learn', 'SQLite', 'Power BI'],
     links: { code: '', demo: '' },
   },
 ];

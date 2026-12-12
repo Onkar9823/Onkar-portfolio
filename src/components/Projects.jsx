@@ -15,12 +15,12 @@ export default function Projects() {
           <SectionHeading
             eyebrow="04 — Projects"
             title="Featured projects"
-            description="Two Power BI dashboards and one machine learning project. Work that is still in progress is labeled as such."
+            description="End-to-end data science projects, from raw data and modeling to interactive Streamlit apps and Power BI dashboards."
             id="projects-title"
           />
         </Reveal>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
             <Reveal key={project.id} delay={i * 80} className="h-full">
               <ProjectCard project={project} onOpen={setSelected} />

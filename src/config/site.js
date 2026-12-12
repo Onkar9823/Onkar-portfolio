@@ -25,9 +25,8 @@ export const profile = {
   intro:
     'Data Science fresher with hands-on internship experience in Python, SQL and Power BI. I clean data, explore it, and build dashboards that help teams make data-driven decisions.',
   about: [
-    'I recently completed my Bachelor of Computer Applications (BCA) at SPPU University and am currently working as a Data Science Intern at DASA TECHNOWORLD PVT LTD.',
-    'My day-to-day work covers data cleaning, exploratory data analysis and Power BI dashboards. I enjoy turning raw data into clear insights and presenting them to non-technical stakeholders.',
-    'I have a strong foundation in statistics and machine learning, and I am eager to apply my analytical skills to help organizations turn raw data into actionable business insights.',
+    'Data Scientist with six months of internship experience at DASA Technoworld Pvt. Ltd. Hands-on with Python, SQL, statistical analysis, machine learning, and Power BI.',
+    'Built end-to-end predictive applications using Streamlit and Plotly, performed exploratory data analysis, and developed interactive BI dashboards.',
   ],
   education: {
     degree: 'Bachelor of Computer Applications (BCA)',
